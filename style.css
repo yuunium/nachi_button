@@ -9,6 +9,22 @@ body{
 
 h1{
   width : 100%;
+
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
 }
 #title_btn{
   width: min(600px, 100%);
@@ -18,10 +34,6 @@ h1{
   background-color: transparent;
   border: none;
   text-align: center;
-
-  transition:
-    transform 0.1s ease,
-    filter 0.1s ease;
 }
 
 
