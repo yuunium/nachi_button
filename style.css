@@ -26,6 +26,7 @@ h1{
     transform: translateY(0px);
   }
 }
+
 #title_btn{
   width: min(600px, 100%);
   padding: 0 0 3px;
