@@ -113,7 +113,3 @@ function setupControls() {
 
 loadSounds();
 setupControls();
-
-function title() {
-  playSound("title.mp3");
-}
