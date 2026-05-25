@@ -9,7 +9,24 @@ body{
 
 h1{
   width : 100%;
+
+    animation: float 2s ease-in-out infinite;
 }
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
 #title_btn{
   width: min(600px, 100%);
   padding: 0 0 3px;
@@ -20,6 +37,7 @@ h1{
   text-align: center;
 }
 
+
 #title_btn > img{
   width: 100%;
   height: auto;
@@ -29,10 +47,33 @@ h1{
   -webkit-transform: translateY(3px);
   transform: translateY(3px);
   padding: 0 0 3px;
-
 }
 
+#birth_btns{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px 10px;
+  padding-bottom: 50px;
+}
 
+#birth_btns > button {
+  display: inline-block;
+  padding: 5px 1em 5px;
+  text-decoration: none;
+  border-radius: 10px;
+  color: #000000;
+  background-image: linear-gradient(#ffffff 0%, #d3b2ff 100%);
+  box-shadow: 0px 2px 2px #1e0f30;
+  border: solid 1px #1e0f30;
+}
+
+#birth_btns > button:active {
+  -webkit-transform: translateY(2px);
+  transform: translateY(2px);
+  box-shadow: 0px 0px 1px #1e0f30;
+  border: solid 1px #1e0f30;
+  padding-bottom: 3px;
+}
 
 #buttons{
   display:flex;
