@@ -113,3 +113,17 @@ function setupControls() {
 
 loadSounds();
 setupControls();
+const titleImage = document.getElementById("title");
+if (titleImage) {
+  titleImage.setAttribute("role", "button");
+  titleImage.tabIndex = 0;
+  titleImage.setAttribute("aria-label", "生まれてきてくれてありがとう！を再生");
+  const playTitleSound = () => playSound("生まれてきてくれてありがとう！.mp3");
+  titleImage.addEventListener("click", playTitleSound);
+  titleImage.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      if (!event.repeat) playTitleSound();
+    }
+  });
+}

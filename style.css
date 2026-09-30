@@ -2,7 +2,7 @@ body{
   font-family:sans-serif;
   padding:0;
   margin:0 20px 0px;
-  background-image: url('./image/background.png');
+  background-image: url('./image/background_nanako.jpg');
   background-size: contain;
   touch-action: pan-y;
 }
@@ -71,3 +71,5 @@ a{
 
   z-index: 1000;
 }
+#title[role=button] { cursor: pointer; }
+#title:focus-visible { outline: 3px solid #0f301a; outline-offset: 4px; }
