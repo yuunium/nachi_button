@@ -21,7 +21,32 @@ function playSound(file) {
     currentAudio.currentTime = 0;
   }
 
-  const audio = new Audio("./sounds/" + file);
+  const audio = new Audio("./sounds/" + encodeURIComponent(file));
+  audio.currentTime = 0;
+  played = file;
+  document.getElementById("played").textContent =
+    "再生中: " + played.replace(/\.mp3$/i, "");
+
+  audio.play().catch((error) => {
+    console.error("audio play error:", error);
+  });
+
+  audio.onended = () => {
+    document.getElementById("played").textContent =
+      "再生済: " + played.replace(/\.mp3$/i, "");
+  };
+
+  currentAudio = audio;
+}
+
+
+function birthSound(file) {
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+  }
+
+  const audio = new Audio("./sounds/birth/" + encodeURIComponent(file));
   audio.currentTime = 0;
   played = file;
   document.getElementById("played").textContent =

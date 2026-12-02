@@ -7,6 +7,20 @@ body{
   touch-action: pan-y;
 }
 
+h1{
+  width: 100%;
+  animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
 #title{
   width : min(100%, 600px);
   padding: 0;
@@ -15,13 +29,61 @@ body{
   
 }
 
+#title_btn{
+  width: min(600px, 100%);
+  padding: 0 0 3px;
+  margin: 0 auto 0;
+  display: block;
+  background-color: transparent;
+  border: none;
+  text-align: center;
+}
+
+
+#title_btn > img{
+  width: 100%;
+  height: auto;
+}
+
+#title_btn:active{
+  -webkit-transform: translateY(3px);
+  transform: translateY(3px);
+  padding: 0 0 3px;
+}
+
+#birth_btns{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px 10px;
+  padding-bottom: 50px;
+}
+
+#birth_btns > button {
+  display: inline-block;
+  padding: 5px 1em 5px;
+  text-decoration: none;
+  border-radius: 10px;
+  color: #000000;
+  background-image: linear-gradient(#ffffff 0%, #ffb9f2 100%);
+  box-shadow: 0px 2px 2px #2d0f30;
+  border: solid 1px #2d0f30;
+}
+
+#birth_btns > button:active {
+  -webkit-transform: translateY(2px);
+  transform: translateY(2px);
+  box-shadow: 0px 0px 1px #2d0f30;
+  border: solid 1px #2d0f30;
+  padding-bottom: 3px;
+}
+
 #buttons{
   display:flex;
   flex-wrap:wrap;
   gap:20px 10px;
 }
 
-button{
+#buttons > button,#controls > button{
   display: inline-block;
   padding: 5px 1em 5px;
   text-decoration: none;
@@ -32,7 +94,7 @@ button{
   border: solid 1px #0f301a;
 }
 
-button:active{
+#buttons > button:active,#controls > button:active{
   -webkit-transform: translateY(2px);
   transform: translateY(2px);
   box-shadow: 0px 0px 1px #0f301a;
