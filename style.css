@@ -21,7 +21,8 @@ body{
   gap:20px 10px;
 }
 
-button{
+button,
+.today-link{
   display: inline-block;
   padding: 5px 1em 5px;
   text-decoration: none;
@@ -30,6 +31,14 @@ button{
   background-image: linear-gradient(#ffffff 0%, #d8ffce 100%);
   box-shadow: 0px 2px 2px #0f301a;
   border: solid 1px #0f301a;
+}
+
+.today-link{
+  position: absolute;
+  top: 8px;
+  right: 20px;
+  font-size: 0.8125rem;
+  line-height: 1.2;
 }
 
 button:active{

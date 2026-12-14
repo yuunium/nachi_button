@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>今日のなちぼたん</title>
+    <link rel="canonical" href="https://nachibutton.yuunium.jp/today/">
     <link rel="icon" href="../image/icon.png">
     <link rel="stylesheet" href="../style.css">
     <style>
@@ -122,7 +123,7 @@
 
         if (location.protocol === "file:") {
             const publishedPage = document.createElement("a");
-            publishedPage.href = "https://nachibutton.yuunium.jp/today";
+            publishedPage.href = "https://nachibutton.yuunium.jp/today/";
             publishedPage.textContent = "公開サイトを開く";
             statusLabel.replaceChildren("公開サイトに移動します。", publishedPage);
             location.replace(publishedPage.href);
