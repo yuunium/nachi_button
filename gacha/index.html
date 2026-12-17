@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>なちぼたんガチャ</title>
+    <meta name="description" content="ガチャを引いて、小川奈々子ちゃんの声が聴けるなちぼたんを図鑑に集めよう！">
+    <link rel="canonical" href="https://nachibutton.yuunium.jp/gacha/">
+    <link rel="icon" href="../image/icon.png">
+    <link rel="stylesheet" href="../style.css?v=20261217-3">
+    <link rel="stylesheet" href="./style.css?v=20261217-3">
+    <meta property="og:title" content="なちぼたんガチャ">
+    <meta property="og:description" content="ガチャを引いて、なちぼたんを図鑑に集めよう！">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nachibutton.yuunium.jp/gacha/">
+    <meta property="og:image" content="https://nachibutton.yuunium.jp/image/gacha-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:alt" content="ミント色の背景に「なちぼたん！」のロゴと「なちぼたんガチャ」の文字">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://nachibutton.yuunium.jp/image/gacha-og.jpg">
+    <meta name="twitter:image:alt" content="ミント色の背景に「なちぼたん！」のロゴと「なちぼたんガチャ」の文字">
+    <script type="module" src="./gacha.js?v=20261217"></script>
+</head>
+<body>
+    <nav class="subpage-nav">
+        <a class="nav-button" href="../">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+            一覧へ
+        </a>
+        <button id="open-book" class="nav-button" type="button" aria-haspopup="dialog" disabled>
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1m-4 3 4 1"/>
+            </svg>
+            図鑑 <span id="count"></span>
+        </button>
+    </nav>
+    <main>
+        <img id="title" src="../image/title.png" alt="">
+        <h1>なちぼたんガチャ</h1>
+        <div id="stage">
+            <div id="machine">
+                <img src="../image/gacha.png" alt="ミントグリーンのガチャガチャ"
+                     width="954" height="1648" fetchpriority="high">
+            </div>
+            <div id="result" class="sound-result" hidden>
+                <p id="result-title">このボタンが出たよ！</p>
+                <div id="prize"></div>
+                <p id="play-status" role="status"></p>
+                <a id="share" class="nav-button" aria-label="Xでシェア" target="_blank" rel="noopener noreferrer">
+                    <img src="../image/x.svg" width="18" height="18" alt="X">
+                    でシェア
+                </a>
+            </div>
+        </div>
+        <button id="draw" type="button" disabled>1回引く</button>
+        <div class="draw-options">
+            <label><input id="skip-effect" type="checkbox">演出をカット</label>
+            <label><input id="autoplay" type="checkbox">自動再生</label>
+        </div>
+        <p id="message" role="status">読み込み中…</p>
+        <p id="storage-warning" hidden>ブラウザに保存できないため、図鑑とガチャの設定はこのページを開いている間だけ有効です。</p>
+    </main>
+
+    <dialog id="book" aria-labelledby="book-title">
+        <header>
+            <h2 id="book-title">なちぼたん図鑑</h2>
+            <form method="dialog"><button class="nav-button" aria-label="図鑑を閉じる" autofocus>×</button></form>
+        </header>
+        <div class="filters">
+            <span id="progress"></span>
+            <label><input id="collected-only" type="checkbox">集めたものだけ</label>
+        </div>
+        <p id="book-status" role="status"></p>
+        <div id="collection"></div>
+    </dialog>
+</body>
+</html>

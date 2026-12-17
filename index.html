@@ -13,7 +13,7 @@
     <title>なちぼたん</title>
 
 
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./style.css?v=20261217-4">
     <!-- Open Graph -->
     <meta property="og:title" content="なちぼたん">
     <meta property="og:description" content="かわいいなちの声がいっぱい！なちぼたん！">
@@ -32,7 +32,10 @@
 </head>
 
 <body>
-    <a class="today-link" href="./today/">今日のなちぼたん</a>
+    <nav class="page-links">
+        <a class="today-link nav-button" href="./today/">今日のなちぼたん</a>
+        <a class="gacha-link nav-button" href="./gacha/">なちぼたんガチャ</a>
+    </nav>
     <h1><img id="title" src="./image/title.png" alt="なちぼたん" title="CANDY TUNEの小川奈々子さんの声をボタンを押して聴けるファンサイトです。"></h1>
     
     <div id="controls">
@@ -40,15 +43,37 @@
         <button id="jsonOrder">追加古い順</button>
         <button id="reverseJsonOrder">追加新しい順</button>
     </div>
-    <br>
     
     <div id="buttons" ontouchstart=""></div>
-    <span id="played">再生中:</span>
+    <dialog id="share-dialog" aria-labelledby="share-name">
+        <h2 id="share-name"></h2>
+        <a id="share" class="nav-button" aria-label="Xでシェアする" target="_blank" rel="noopener noreferrer">
+            <img src="./image/x.svg" width="18" height="18" alt="X">シェアする
+        </a>
+        <form method="dialog"><button class="nav-button">キャンセル</button></form>
+    </dialog>
+    <section class="site-intro">
+        <h2>なちぼたんとは？</h2>
+        <p>なちぼたんは、CANDY TUNE（きゃんちゅー）のミントグリーン担当、小川奈々子ちゃんの声を集めたファンサイトです。</p>
+        <p>気になるボタンを押して、かわいいセリフや笑い声を聴いてみてね。<a href="./today/">今日のなちぼたん</a>では、日替わりでひとつのボイスを楽しめます。</p>
+    </section>
     <div id="footer">
         <a href="https://x.com/yuunium_KL" target="_blank">サイト運営X @yuunium_KL</a>
     </div>
+    <div class="playback-info">
+        <span id="played">再生中:</span>
+        <p id="share-hint">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <path d="M8.6 10.5 15.4 6.5M8.6 13.5 15.4 17.5"/>
+            </svg>
+            <span>ボタンを<strong>長押し</strong>してシェア</span>
+        </p>
+    </div>
 </body>
 
-<script src="./script.js"></script>
+<script type="module" src="./script.js?v=20261214-3"></script>
 
 </html>

@@ -6,7 +6,7 @@
     <title>今日のなちぼたん</title>
     <link rel="canonical" href="https://nachibutton.yuunium.jp/today/">
     <link rel="icon" href="../image/icon.png">
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style.css?v=20261217-3">
 
     <!-- Open Graph -->
     <meta property="og:title" content="今日のなちぼたん">
@@ -26,8 +26,23 @@
     <meta name="twitter:image:alt" content="ミント色の背景に「なちぼたん！」のロゴと「今日のなちぼたん」の文字">
 
     <style>
+        body {
+            margin: 0;
+            padding: 16px;
+        }
+
         main {
             text-align: center;
+        }
+
+        h2 {
+            margin: 6px 0 20px;
+        }
+
+        #daily-date {
+            display: block;
+            color: #165342;
+            font-weight: bold;
         }
 
         #daily-button {
@@ -43,20 +58,40 @@
     </style>
 </head>
 <body>
+    <nav class="subpage-nav">
+        <a class="nav-button" href="../">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+            一覧へ
+        </a>
+    </nav>
     <h1><img id="title" src="../image/title.png" alt="なちぼたん"></h1>
     <main>
+        <time id="daily-date"></time>
         <h2>今日のなちぼたん</h2>
         <button id="daily-button" type="button" hidden></button>
         <p id="status" role="status">読み込み中…</p>
-        <p><a href="../">なちぼたん一覧へ</a></p>
+        <a id="share" class="nav-button" aria-label="Xでシェア" target="_blank" rel="noopener noreferrer" hidden>
+            <img src="../image/x.svg" width="18" height="18" alt="X">
+            でシェア
+        </a>
     </main>
     <audio id="daily-audio" preload="none" hidden></audio>
 
     <script>
+        if (location.protocol === "file:") {
+            location.replace(document.querySelector('link[rel="canonical"]').href);
+        }
+    </script>
+    <script type="module">
+        import { setShareLink } from "../share.js";
+        import { loadSounds, soundName } from "../sound.js";
+
         const dayLength = 24 * 60 * 60 * 1000;
         const japanOffset = 9 * 60 * 60 * 1000;
         const encoder = new TextEncoder();
+        const dateLabel = document.getElementById("daily-date");
         const button = document.getElementById("daily-button");
+        const share = document.getElementById("share");
         const statusLabel = document.getElementById("status");
         const audio = document.getElementById("daily-audio");
         let selectionDate;
@@ -85,13 +120,18 @@
 
         async function updateToday() {
             const japanTime = Date.now() + japanOffset;
-            const date = new Date(japanTime).toISOString().slice(0, 10);
+            const today = new Date(japanTime);
+            const date = today.toISOString().slice(0, 10);
             clearTimeout(midnightTimer);
             midnightTimer = setTimeout(updateToday, dayLength - japanTime % dayLength);
 
             if (date === selectionDate) return;
             selectionDate = date;
+            const weekday = "日月火水木金土"[today.getUTCDay()];
+            dateLabel.dateTime = date;
+            dateLabel.textContent = `${today.getUTCMonth() + 1}月${today.getUTCDate()}日（${weekday}）`;
             button.hidden = true;
+            share.hidden = true;
             statusLabel.textContent = "読み込み中…";
 
             if (!globalThis.crypto?.subtle) {
@@ -99,29 +139,18 @@
                 return;
             }
 
-            let errorMessage = "音声一覧（sounds.json）を読み込めませんでした。";
             try {
-                const response = await fetch("../sounds.json", { cache: "no-cache" });
-                if (!response.ok) {
-                    errorMessage = `音声一覧（sounds.json）を読み込めませんでした（HTTP ${response.status}）。`;
-                    throw new Error(errorMessage);
-                }
-                const files = await response.json();
-                if (!Array.isArray(files) || files.length === 0) {
-                    errorMessage = "音声一覧（sounds.json）が空か、形式が正しくありません。";
-                    throw new Error(errorMessage);
-                }
-
-                errorMessage = "今日のボタンを選べませんでした。";
+                const files = await loadSounds();
                 const file = await pickDailyFile(date, files);
                 if (date !== selectionDate) return;
                 selectedFile = file;
-                button.textContent = file.replace(/\.mp3$/i, "");
+                button.textContent = soundName(file);
+                setShareLink(button.textContent, "today", date);
                 button.hidden = false;
                 statusLabel.textContent = "";
             } catch (error) {
                 if (date !== selectionDate) return;
-                statusLabel.textContent = errorMessage;
+                statusLabel.textContent = "今日のボタンを読み込めませんでした。";
                 console.error(error);
             }
         }
@@ -139,18 +168,10 @@
             }
         });
 
-        if (location.protocol === "file:") {
-            const publishedPage = document.createElement("a");
-            publishedPage.href = "https://nachibutton.yuunium.jp/today/";
-            publishedPage.textContent = "公開サイトを開く";
-            statusLabel.replaceChildren("公開サイトに移動します。", publishedPage);
-            location.replace(publishedPage.href);
-        } else {
-            document.addEventListener("visibilitychange", () => {
-                if (!document.hidden) updateToday();
-            });
-            updateToday();
-        }
+        document.addEventListener("visibilitychange", () => {
+            if (!document.hidden) updateToday();
+        });
+        updateToday();
     </script>
 </body>
 </html>

@@ -21,8 +21,44 @@ body{
   gap:20px 10px;
 }
 
-button,
-.today-link{
+#buttons button {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: pan-y;
+  cursor: pointer;
+}
+
+#controls {
+  margin-bottom: 24px;
+}
+
+#share-dialog {
+  box-sizing: border-box;
+  width: min(360px, 92vw);
+  padding: 24px;
+  border: none;
+  border-radius: 22px;
+  background: #f8fffc;
+  color: #165342;
+  text-align: center;
+}
+
+#share-dialog::backdrop {
+  background: #0a493960;
+}
+
+#share-name {
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+  margin: 0 0 20px;
+}
+
+#share-dialog form {
+  margin-top: 14px;
+}
+
+button{
   display: inline-block;
   padding: 5px 1em 5px;
   text-decoration: none;
@@ -33,21 +69,143 @@ button,
   border: solid 1px #0f301a;
 }
 
-.today-link{
+.page-links{
   position: absolute;
-  top: 8px;
-  right: 20px;
-  font-size: 0.8125rem;
-  line-height: 1.2;
+  inset: 8px 20px auto;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-button:active{
-  -webkit-transform: translateY(2px);
+@media (max-width: 640px) {
+  .page-links {
+    position: static;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .page-links {
+    gap: 6px;
+  }
+  .page-links a {
+    padding-inline: 8px;
+  }
+}
+
+.subpage-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 900px;
+  margin: auto;
+}
+
+.nav-button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-button {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 14px;
+  height: 42px;
+  border-radius: 24px;
+  border: 1px solid #99dac1;
+  background: #fff;
+  color: var(--ink, #165342);
+  box-shadow: 0 3px 0 #b5e4d4;
+  text-decoration: none;
+  font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+button:active:not(.nav-button){
   transform: translateY(2px);
   box-shadow: 0px 0px 1px #0f301a;
-  border: solid 1px #0f301a;
-  padding-bottom: 3px;
+}
 
+.nav-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #b5e4d4;
+}
+
+.sound-result {
+  width: 100%;
+  padding: 22px 16px;
+  box-sizing: border-box;
+  background: #ffffffda;
+  border: 2px solid white;
+  border-radius: 28px;
+  box-shadow: 0 6px 22px #21684b16;
+}
+
+.sound-result button {
+  cursor: pointer;
+  max-width: 100%;
+  font-size: 1.25rem;
+  padding: 0.6em 1.25em;
+}
+
+.sound-result [role="status"] {
+  margin: 0.6em 0;
+  min-height: 1.5em;
+  line-height: 1.5;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.sound-result #prize:not(:empty) + [role="status"] {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#share {
+  background: #172522;
+  color: white;
+  padding: 0 22px;
+  border: none;
+  box-shadow: none;
+}
+
+#share[hidden] {
+  display: none;
+}
+
+.site-intro {
+  max-width: 38rem;
+  margin: 48px auto 0;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: #ffffffda;
+  color: #165342;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+.site-intro h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.site-intro p {
+  margin: 0.5em 0 0;
+}
+
+.site-intro a {
+  color: inherit;
+  text-underline-offset: 0.2em;
 }
 
 #footer{
@@ -66,17 +224,40 @@ a{
   color: #000000;
 }
 
-#played{
-  padding: 3px 20px 3px;
-  margin: 20px 0 0;
-  color: #ffffff;
+.playback-info {
+  position: sticky;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  margin-right: -10px;
+  padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+  pointer-events: none;
   font-weight: bold;
+}
+
+#played {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 3px 20px;
+  color: #fff;
   background-color: #fd91ff;
   border-radius: 20px;
+}
 
-  position: fixed;
-  bottom: 30px;
-  right: 10px;
-
-  z-index: 1000;
+#share-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px solid #99dac1;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 3px 0 #b5e4d4, 0 4px 12px #16534224;
+  color: #165342;
+  font-size: 0.9rem;
 }
