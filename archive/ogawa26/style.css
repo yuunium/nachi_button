@@ -1,10 +1,27 @@
-body{
-  font-family:sans-serif;
-  padding:0;
-  margin:0 20px 0px;
-  background-image: url('./image/background_nanako.jpg');
-  background-size: contain;
+body {
+  --footer-height: calc(40px + env(safe-area-inset-bottom));
+  font-family: sans-serif;
+  margin: 0 20px;
+  padding-bottom: calc(var(--footer-height) + 5rem);
   touch-action: pan-y;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #c9e6c2 url('./image/background_nanako.jpg') center / cover no-repeat;
+}
+
+@media (orientation: portrait) {
+  body::before {
+    inset: 50% auto auto 50%;
+    width: 100vh;
+    width: 100dvh;
+    height: 100vw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
 }
 
 #title_btn {
@@ -33,39 +50,34 @@ button {
   cursor: pointer;
 }
 
-#footer{
+#footer {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1001;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
   box-sizing: border-box;
-  margin: 100px 0;
-  padding: 5px 20px;
-  text-align: right;
-  font-size: 0.8em;
-  color: #000000;
+  height: var(--footer-height);
+  padding: 0 clamp(8px, 3.5vw, 20px) env(safe-area-inset-bottom);
+  font-size: clamp(11px, 3.5vw, 0.8rem);
   background: #aaaaaa;
-  width : calc(100% + 40px);
-  position: relative;
-  left: -20px;
 }
 
-a{
+#footer a {
   color: #000000;
 }
 
-#played{
-  padding: 3px 20px 3px;
-  margin: 20px 0 0;
+#played {
+  padding: 3px 20px;
   color: #ffffff;
   font-weight: bold;
   background-color: #fd91ff;
   border-radius: 20px;
-
   position: fixed;
-  bottom: 30px;
+  bottom: calc(var(--footer-height) + 12px);
   right: 10px;
-
   z-index: 1000;
   box-sizing: border-box;
   max-width: calc(100% - 20px);

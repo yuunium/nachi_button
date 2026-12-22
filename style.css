@@ -2,9 +2,33 @@ body{
   font-family:sans-serif;
   padding:0;
   margin:0 20px 0px;
-  background-image: url('./image/background.png');
-  background-size: contain;
   touch-action: pan-y;
+}
+
+body:not(.home) {
+  background: url('./image/background.png') 0 0 / contain;
+}
+
+.home {
+  --footer-height: calc(40px + env(safe-area-inset-bottom));
+}
+
+.home::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #ceeadb url('./image/background.png') center / cover no-repeat;
+}
+
+@media (orientation: portrait) {
+  .home::before {
+    inset: 50% auto auto 50%;
+    width: 100vh;
+    width: 100dvh;
+    height: 100vw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
 }
 
 #title{
@@ -30,7 +54,17 @@ body{
 }
 
 #controls {
+  display: flex;
+  gap: 5px;
+  white-space: nowrap;
   margin-bottom: 24px;
+}
+
+@media (max-width: 375px) {
+  #controls button {
+    font-size: clamp(11px, 3.6vw, 13px);
+    padding-inline: 2vw;
+  }
 }
 
 #share-dialog {
@@ -75,7 +109,10 @@ button{
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   gap: 12px;
 }
 
@@ -86,16 +123,19 @@ button{
   }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 420px) {
   .page-links {
+    margin-inline: -8px;
     gap: 6px;
   }
-}
 
-@media (max-width: 385px) {
   .page-links > a {
-    padding-inline: 7px;
-    font-size: clamp(0.75rem, 3.6vw, 0.9rem);
+    padding-inline: clamp(4px, 2vw, 8px);
+    font-size: clamp(11px, 3.6vw, 14px);
+  }
+
+  .page-links #archive-menu {
+    left: 12px;
   }
 }
 
@@ -145,6 +185,7 @@ button:active:not(.nav-button){
 }
 
 .archive-toggle {
+  flex: none;
   width: 42px;
   padding: 0;
   margin-right: auto;
@@ -252,16 +293,19 @@ button:active:not(.nav-button){
   text-underline-offset: 0.2em;
 }
 
-#footer{
-  margin: 100px 0 0;
-  padding: 5px 20px 5px 0;
-  text-align: right;
+#footer {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1001;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--footer-height);
+  padding: 0 20px env(safe-area-inset-bottom);
   font-size: 0.8em;
   color: #000000;
   background: #aaaaaa;
-  width : calc(100% + 80px);
-  position: relative;
-  left : -80px;
 }
 
 a{
@@ -277,7 +321,7 @@ a{
   align-items: flex-end;
   gap: 6px;
   margin-right: -10px;
-  padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+  padding: 12px 0 calc(12px + var(--footer-height));
   pointer-events: none;
   font-weight: bold;
 }
