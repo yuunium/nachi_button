@@ -11,17 +11,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: #c9e6c2 url('./image/background.png') center / cover no-repeat;
-}
-
-@media (orientation: portrait) {
-  body::before {
-    inset: 50% auto auto 50%;
-    width: 100vh;
-    width: 100dvh;
-    height: 100vw;
-    transform: translate(-50%, -50%) rotate(90deg);
-  }
+  background: #c9e6c2 url('./image/background.png') center top / 100% auto repeat-y;
 }
 
 h1{
