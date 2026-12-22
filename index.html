@@ -13,7 +13,7 @@
     <title>なちぼたん</title>
 
 
-    <link rel="stylesheet" href="./style.css?v=20261217-4">
+    <link rel="stylesheet" href="./style.css?v=20261222-1">
     <!-- Open Graph -->
     <meta property="og:title" content="なちぼたん">
     <meta property="og:description" content="かわいいなちの声がいっぱい！なちぼたん！">
@@ -33,6 +33,18 @@
 
 <body>
     <nav class="page-links">
+        <button type="button" class="nav-button archive-toggle" popovertarget="archive-menu" aria-label="生誕アーカイブ">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </button>
+        <div id="archive-menu" popover>
+            <strong>生誕アーカイブ</strong>
+            <a href="./archive/tachibana26/">26立花</a>
+            <a href="./archive/miyano26/">26宮野</a>
+            <a href="./archive/ogawa26/">26小川</a>
+            <a href="./archive/murakawa26/">26村川</a>
+        </div>
         <a class="today-link nav-button" href="./today/">今日のなちぼたん</a>
         <a class="gacha-link nav-button" href="./gacha/">なちぼたんガチャ</a>
     </nav>
