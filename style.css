@@ -62,16 +62,16 @@ h1{
   text-decoration: none;
   border-radius: 10px;
   color: #000000;
-  background-image: linear-gradient(#ffffff 0%, #ffcece 100%);
-  box-shadow: 0px 2px 2px #300f0f;
-  border: solid 1px #300f0f;
+  background-image: linear-gradient(#ffffff 0%, #82d6fa 100%);
+  box-shadow: 0px 2px 2px #0f2530;
+  border: solid 1px #0f2530;
 }
 
 #birth_btns > button:active {
   -webkit-transform: translateY(2px);
   transform: translateY(2px);
-  box-shadow: 0px 0px 1px #300f0f;
-  border: solid 1px #300f0f;
+  box-shadow: 0px 0px 1px #0f2530;
+  border: solid 1px #0f2530;
   padding-bottom: 3px;
 }
 
