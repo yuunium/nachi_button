@@ -15,13 +15,17 @@ function normalizeForSort(text) {
     .trim();
 }
 
-function playSound(file) {
+function birthSound(file) {
+  playSound(file, "./sounds/birth/");
+}
+
+function playSound(file, directory = "./sounds/") {
   if (currentAudio) {
     currentAudio.pause();
     currentAudio.currentTime = 0;
   }
 
-  const audio = new Audio("./sounds/" + file);
+  const audio = new Audio(directory + encodeURIComponent(file));
   audio.currentTime = 0;
   played = file;
   document.getElementById("played").textContent =
